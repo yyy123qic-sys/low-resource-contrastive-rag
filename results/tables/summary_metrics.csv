@@ -1,5 +1,5 @@
 ﻿method_id,method_label,dataset,noise_ratio,num_samples,hallucination_rate,accuracy,exact_match,f1,recall@1,recall@3,recall@5,mrr,avg_consistency,avg_filtered_noise,revision_rate,correction_rate
-native_llm,原生 LLM,demo_multilingual_qa,0.4,18,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-monolingual_rag,普通单语 RAG,demo_multilingual_qa,0.4,18,0.6667,0.3333,0.0,0.0862,0.3333,0.4444,0.5,0.3907,0.9862,0.0,0.0,0.0
-contrastive_rag_no_verify,对比式 RAG(无校验),demo_multilingual_qa,0.4,18,0.0556,0.9444,0.0,0.216,1.0,1.0,1.0,1.0,0.9777,3.83,0.0,0.0
-contrastive_rag_full,完整对比式 RAG+校验,demo_multilingual_qa,0.4,18,0.0556,0.9444,0.0,0.216,1.0,1.0,1.0,1.0,0.9777,3.83,0.0,0.0
+native_llm,原生 LLM,tydiqa,0.4,100,0.97,0.03,0.0,0.0164,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+monolingual_rag,普通单语 RAG,tydiqa,0.4,100,0.45,0.52,0.19,0.3668,0.7,0.85,0.93,0.7828,0.7737,0.0,0.0,0.0
+contrastive_rag_no_verify,对比式 RAG(无校验),tydiqa,0.4,100,0.42,0.53,0.2,0.3842,0.95,1.0,1.0,0.9733,0.754,1.64,0.0,0.0
+contrastive_rag_full,完整对比式 RAG+校验,tydiqa,0.4,100,0.42,0.54,0.2,0.3875,0.95,1.0,1.0,0.9733,0.7733,1.64,0.21,0.08

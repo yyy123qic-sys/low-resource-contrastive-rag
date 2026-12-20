@@ -518,7 +518,20 @@ def plot_noise_robustness(sweep_df: pd.DataFrame, out_path: Path) -> None:
         "contrastive_rag_full": "-",
     }
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.2), dpi=300)
+    marker_sizes = {
+        "native_llm": 6.5,
+        "monolingual_rag": 7.0,
+        "contrastive_rag_no_verify": 9.2,
+        "contrastive_rag_full": 6.6,
+    }
+    zorders = {
+        "native_llm": 2,
+        "monolingual_rag": 3,
+        "contrastive_rag_no_verify": 4,
+        "contrastive_rag_full": 5,
+    }
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.4), dpi=300)
 
     for method_id in ("native_llm", "monolingual_rag", "contrastive_rag_no_verify", "contrastive_rag_full"):
         sub = sweep_df[sweep_df["method_id"] == method_id].sort_values("noise_ratio")
@@ -535,21 +548,50 @@ def plot_noise_robustness(sweep_df: pd.DataFrame, out_path: Path) -> None:
             hall_vals,
             marker=markers.get(method_id, "o"),
             linestyle=linestyles.get(method_id, "-"),
-            linewidth=2.3,
-            markersize=7.0,
+            linewidth=2.2,
+            markersize=marker_sizes.get(method_id, 7.0),
             color=color,
             label=label,
+            zorder=zorders.get(method_id, 3),
         )
         ax2.plot(
             x_vals,
             acc_vals,
             marker=markers.get(method_id, "o"),
             linestyle=linestyles.get(method_id, "-"),
-            linewidth=2.3,
-            markersize=7.0,
+            linewidth=2.2,
+            markersize=marker_sizes.get(method_id, 7.0),
             color=color,
             label=label,
+            zorder=zorders.get(method_id, 3),
         )
+
+        # 仅在 60% 高噪声端标注单语基线与完整方案的关键对比值，避免拥挤
+        if method_id in ("monolingual_rag", "contrastive_rag_full") and len(x_vals) > 0:
+            dy_h = 5.0 if method_id == "monolingual_rag" else -7.5
+            dy_a = -7.5 if method_id == "monolingual_rag" else 5.0
+            ax1.text(
+                x_vals[-1],
+                hall_vals[-1] + dy_h,
+                f"{hall_vals[-1]:.1f}%",
+                ha="center",
+                va="center",
+                fontsize=8.6,
+                fontweight="bold",
+                color=color,
+                zorder=6,
+            )
+            ax2.text(
+                x_vals[-1],
+                acc_vals[-1] + dy_a,
+                f"{acc_vals[-1]:.1f}%",
+                ha="center",
+                va="center",
+                fontsize=8.6,
+                fontweight="bold",
+                color=color,
+                zorder=6,
+            )
 
     for ax, title, ylabel in (
         (ax1, "幻觉率随噪声比例变化曲线（越低越鲁棒）", "幻觉率 (%)"),
