@@ -1,0 +1,18 @@
+# Python 3.12+ 兼容依赖（不锁死上限，避免在 Google Colab 上覆盖原生 CUDA 版 PyTorch/NumPy/Pandas）
+# 注意：在 Google Colab 中请保留原生 CUDA 版 torch，切勿强制重装 torch；
+#       请使用 notebooks/colab_runner.ipynb 中的增量安装命令。
+torch>=2.2.0
+transformers>=4.44.0
+sentence-transformers>=3.0.0
+datasets>=3.0.0
+accelerate>=0.30.0
+safetensors>=0.4.3
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+PyYAML>=6.0.1
+openai>=1.30.0
+python-dotenv>=1.0.1
+tqdm>=4.66.0
+pytest>=8.2.0

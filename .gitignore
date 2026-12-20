@@ -1,0 +1,61 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build / packaging
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Model weights, checkpoints & caches
+models/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+.cache/
+hf_cache/
+data/cache/
+wandb/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Raw experiment dumps & resume checkpoints (large / regenerable)
+results/raw/*.jsonl
+results/tables/checkpoints/
+
+# Explicitly preserve summary tables and figures for Git / 头哥实践平台
+!results/
+!results/tables/
+!results/tables/*.csv
+!results/figures/
+!results/figures/*.png
